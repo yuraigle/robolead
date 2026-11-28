@@ -25,6 +25,7 @@ export const PRIOR_STABER_RETURN = 42; // вернуться, если сбеж�
 
 export const PRIOR_DISBLIND = 49;
 export const PRIOR_STANDUP = 50;
+export const PRIOR_WAKEUP = 51;
 
 export const PRIOR_LEADER_ATTACK = 60; // если кто-то из друзей не в бою, командую им
 export const PRIOR_LEADER_CHECKGROUP = 62; // скан группы после каждого убитого моба
