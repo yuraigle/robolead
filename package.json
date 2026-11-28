@@ -1,0 +1,17 @@
+{
+  "name": "robolead",
+  "version": "0.0.1",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "build": "bun x esbuild src/index.ts --bundle --charset=utf8 --outfile=../config.js --platform=node --target=es2022 --format=esm --external:bun --define:__APP_VERSION__=\\\"$npm_package_version\\\""
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
