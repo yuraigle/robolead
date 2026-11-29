@@ -1,5 +1,10 @@
-import { dbOpen } from "./api";
-dbOpen("bylins.db");
+import { dbOpen, showMe } from "./api";
+
+try {
+  dbOpen("bylins.db");
+} catch (err) {
+  showMe(`dbOpen: не удалось открыть bylins.db: ${err instanceof Error ? err.message : String(err)}`);
+}
 
 import "./state";
 import "./connect";

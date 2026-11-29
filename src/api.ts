@@ -1,3 +1,5 @@
+import type { SqlParam, SqlRow } from "./types/bylinter-api";
+
 export const {
   connect,
   disconnect,
@@ -23,7 +25,16 @@ export const {
   writeFile,
   appendFile,
   dbOpen,
-  q,
-  exec,
-  execBatch,
 } = globalThis.bylinter;
+
+export const q = <Row extends SqlRow = SqlRow>(
+  sql: string,
+  params?: readonly SqlParam[]
+): Row[] => {
+  try {
+    return globalThis.bylinter.q<Row>(sql, params);
+  } catch (err) {
+    showMe(`Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`);
+    return [];
+  }
+};

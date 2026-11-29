@@ -1,12 +1,9 @@
 import type { Mob } from "../domain/Mob";
 import { RoomsGraph } from "../domain/RoomsGraph";
 import type { Trophy } from "../domain/Trophy";
-import { q, showMe } from "../api";
+import { PathFinder } from "../scen/PathFinder";
 
 import "./room";
-
-const rows = q<{ count: number }>("SELECT count(*) AS count FROM graph");
-showMe(`db-test: таблица graph содержит ${rows[0]?.count ?? "?"} строк`);
 
 export interface AppState {
     CHAR_NAME: string;
@@ -46,6 +43,8 @@ const worldState: WorldState = {
 };
 
 const roomsGraph: RoomsGraph = new RoomsGraph();
+const pathFinder: PathFinder = new PathFinder(roomsGraph);
+setTimeout(() => roomsGraph.load(), 1000);
 
 const roomState: RoomState = {
     vnum: 0,
