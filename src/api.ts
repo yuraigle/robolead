@@ -19,4 +19,7 @@ export const {
   stripANSI,
   clr,
   getColor,
+  readFile,
+  writeFile,
+  appendFile,
 } = globalThis.bylinter;

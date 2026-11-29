@@ -19,6 +19,17 @@ export interface GlobalApiContext {
   stripANSI: (s: string) => string; // убрать ANSI-последовательности из строки
   clr: (letter: string) => string;
   getColor: (lineCL: string, pos: number) => string;
+
+  // файловый api:
+  readFile: (path: string) => string;
+  writeFile: (path: string, text: string) => void;
+  appendFile: (path: string, text: string) => void;
+
+  // для работы с sqlite:
+  dbOpen: (path: string) => void;
+  q: <Row extends SqlRow = SqlRow>(sql: string, params?: readonly SqlParam[]) => Row[];
+  exec: (sql: string, params?: readonly SqlParam[]) => number;
+  execBatch: (sql: string, batchParams: readonly (readonly SqlParam[])[]) => number;
 }
 
 export type LineHandler = (matches: string[], lineCL: string) => void;
@@ -29,8 +40,12 @@ export type SubstituteHandler = (m: string[], lineCL: string) => string | null;
 export type AliasHandler = (args: string[]) => void;
 export type BindHandler = () => void;
 
+export type SqlVal = string | number | bigint | Uint8Array | null;
+export type SqlParam = SqlVal | boolean;
+export type SqlRow = Record<string, SqlVal>;
+
 declare global {
   var bylinter: GlobalApiContext;
 }
 
-export {};
+export { };
