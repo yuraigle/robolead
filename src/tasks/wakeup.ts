@@ -26,7 +26,9 @@ for (const rx of rxAwake) {
     });
 }
 
-registerPromptHook(() => {
+registerPromptHook((prompt: string) => {
+    if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+
     if (imSleeping) {
         const now = Date.now();
         if (now - lastCmdSent > 3000) {

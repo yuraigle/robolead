@@ -30,7 +30,9 @@ for (const rx of rxStanding) {
     });
 }
 
-registerPromptHook(() => {
+registerPromptHook((prompt: string) => {
+    if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+
     if (imSitting) {
         const now = Date.now();
         if (now - lastCmdSent > 3000) {
