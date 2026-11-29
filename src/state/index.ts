@@ -2,6 +2,7 @@ import type { Mob } from "../domain/Mob";
 import { RoomsGraph } from "../domain/RoomsGraph";
 import type { Trophy } from "../domain/Trophy";
 import { PathFinder } from "../scen/PathFinder";
+import type { Scenario } from "../scen/Scenario";
 
 import "./room";
 
@@ -45,6 +46,12 @@ const worldState: WorldState = {
 const roomsGraph: RoomsGraph = new RoomsGraph();
 const pathFinder: PathFinder = new PathFinder(roomsGraph);
 setTimeout(() => roomsGraph.load(), 1000);
+
+let currentScenario: Scenario | null = null;
+export const getCurrentScenario = (): Scenario | null => currentScenario;
+export const setCurrentScenario = (s: Scenario | null): void => {
+    currentScenario = s;
+}
 
 const roomState: RoomState = {
     vnum: 0,

@@ -1,3 +1,7 @@
+import { sendLine, showMe } from "../api";
+import { setCurrentScenario } from "../state";
+import { setWaiting } from "../tasks/walker";
+
 export class Step {
     private readonly vnum: number;
     private readonly act: string;
@@ -10,4 +14,75 @@ export class Step {
     public getVnum = (): number => this.vnum;
     public getAct = (): string => this.act;
     public toString = (): string => `${this.vnum}:${this.act}`;
+
+    public processAct = (): void => {
+        if (this.act === "fin") {
+            setCurrentScenario(null);
+            showMe("Сценарий завершён");
+            return;
+        }
+
+        // const loadMatch = this.act.match(/^LOAD_MOBS( WHERE)? (.*)$/);
+        // if (loadMatch) {
+        //     const sqlWhere = loadMatch[2] || "1 = 0";
+        //     getWorldState().loadMobsQ(sqlWhere);
+        //     sendLine("");
+        //     return;
+        // }
+
+        const waitMatch = this.act.match(/^WAIT_TIMEOUT\s+(\d+)\s+(.*)$/);
+        if (waitMatch) {
+            const rx = new RegExp(waitMatch[2]!.trim());
+            const till = Date.now() + parseInt(waitMatch[1]!, 10) * 1000;
+            setWaiting(rx, till);
+            sendLine("");
+            return;
+        }
+
+        // const tankMatch = act.match(/^TANK ([NESWUD])$/);
+        // if (tankMatch) {
+        //     const dir: string = tankMatch[1]!;
+        //     followTank(dir);
+        //     return;
+        // }
+
+        // const orderMatch = act.match(/^(TANK|BTR) (.+)$/);
+        // if (orderMatch) {
+        //     const prof: string = orderMatch[1]!;
+        //     const what: string = orderMatch[2]!;
+        //     let who = undefined;
+        //     if (prof === "TANK") who = getTank();
+        //     if (who && who !== "UNDEF") {
+        //         for (const cmd of what.split(/,/)) {
+        //             sendLine(`гг ${who} ${cmd}`);
+        //         }
+        //     }
+        //     return;
+        // }
+
+        // const gatherMatch = act.match(/^GATHER_PARTY (.+)$/);
+        // if (gatherMatch) {
+        //     sendLine("гг You must gather your party before venturing forth");
+        //     setGatherString(gatherMatch[1]!);
+        //     return;
+        // }
+
+        // const sendingMatch = act.match(/^SEND_PARTY (.+)$/);
+        // if (sendingMatch) {
+        //     sendLine("гг Let's split up, gang!"); // всем доброго пути, идем по одиночке
+        //     setSendingString(sendingMatch[1]!);
+        //     return;
+        // }
+
+        for (const s of this.act.split(";")) {
+            const placeholderMatch = s.match(/^%(.+)%$/);
+            if (placeholderMatch) {
+                const action: string = placeholderMatch[1]!;
+                const line = process.env[action] || "";
+                sendLine(line);
+            } else {
+                sendLine(s);
+            }
+        }
+    };
 }
