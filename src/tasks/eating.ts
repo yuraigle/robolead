@@ -1,7 +1,6 @@
-const { sendLine, registerTrigger, registerPromptHook } = globalThis.bylinter;
-
 import { PRIOR_EATING } from "../actionsQueue";
 import { isNoMagicRoom } from "../state";
+import { sendLine, registerTrigger, registerPromptHook } from "../api";
 
 let imHungry: boolean = false;
 let lastCmdSent: number = 0;

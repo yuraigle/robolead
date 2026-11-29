@@ -1,6 +1,5 @@
 import { PRIOR_STANDUP } from "../actionsQueue";
-
-const { sendLine, registerTrigger, registerPromptHook } = globalThis.bylinter;
+import { sendLine, registerTrigger, registerPromptHook } from "../api";
 
 const rxSitting: RegExp[] = [
     /^Вам лучше встать на ноги!/,

@@ -3,7 +3,7 @@ import { PRIOR_INFO } from "../actionsQueue";
 import type { Mob } from "../domain/Mob";
 import { equalsIgnoreCase } from "../utils";
 
-const { registerTrigger, registerAlias, registerPromptHook, showMe, getColor } = globalThis.bylinter;
+import { registerTrigger, registerAlias, registerPromptHook, showMe, getColor } from "../api";
 
 registerAlias("_дебаг_комнаты", () => showMe(getRoomState().toString()));
 

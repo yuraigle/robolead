@@ -1,7 +1,6 @@
 import { PRIOR_WAKEUP } from "../actionsQueue";
 import { getAppState } from "../state";
-
-const { sendLine, registerTrigger, registerPromptHook } = globalThis.bylinter;
+import { sendLine, registerTrigger, registerPromptHook } from "../api";
 
 const rxSleeping: RegExp[] = [
     /^Сделать это в ваших снах\?/,

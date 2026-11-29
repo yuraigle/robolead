@@ -1,6 +1,5 @@
 import { getAppState } from "./state";
-
-const { connect, clr, registerAlias, sendLine, showMe, registerTrigger, registerPromptHook } = globalThis.bylinter;
+import { connect, clr, registerAlias, sendLine, showMe, registerTrigger, registerPromptHook } from "./api";
 
 const host = typeof MUD_HOST !== "undefined" ? MUD_HOST : "94.26.228.91";
 const [hostOnly, portInHost] = host.split(":");
