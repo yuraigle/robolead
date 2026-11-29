@@ -1,8 +1,12 @@
 import type { Mob } from "../domain/Mob";
 import { RoomsGraph } from "../domain/RoomsGraph";
 import type { Trophy } from "../domain/Trophy";
+import { q, showMe } from "../api";
 
 import "./room";
+
+const rows = q<{ count: number }>("SELECT count(*) AS count FROM graph");
+showMe(`db-test: таблица graph содержит ${rows[0]?.count ?? "?"} строк`);
 
 export interface AppState {
     CHAR_NAME: string;
@@ -41,6 +45,8 @@ const worldState: WorldState = {
     trophies: new Map(),
 };
 
+const roomsGraph: RoomsGraph = new RoomsGraph();
+
 const roomState: RoomState = {
     vnum: 0,
     exits: new Map(),
@@ -63,6 +69,8 @@ export const getAppState = (): AppState => appState;
 export const getRoomState = (): RoomState => roomState;
 
 export const getWorldState = (): WorldState => worldState;
+
+export const getRoomsGraph = (): RoomsGraph => roomsGraph;
 
 export const isNoMagicRoom = (): boolean => {
     return worldState.noMagicRooms.has(roomState.vnum);

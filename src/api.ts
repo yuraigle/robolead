@@ -22,4 +22,8 @@ export const {
   readFile,
   writeFile,
   appendFile,
+  dbOpen,
+  q,
+  exec,
+  execBatch,
 } = globalThis.bylinter;
