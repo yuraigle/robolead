@@ -1,4 +1,4 @@
-import { getState } from "./state";
+import { getAppState } from "./state";
 
 const { connect, clr, registerAlias, sendLine, showMe, registerTrigger, registerPromptHook } = globalThis.bylinter;
 
@@ -57,6 +57,6 @@ setInterval(() => {
 }, 60_000);
 
 registerTrigger(/ {2}Вы ([А-ЯЁ][а-яё]+), ([а-я]+)\. Ваши показатели:$/, (m: string[]) => {
-  getState().CHAR_NAME = m[1]!;
-  getState().CHAR_PROF = m[2]!;
+  getAppState().CHAR_NAME = m[1]!;
+  getAppState().CHAR_PROF = m[2]!;
 });

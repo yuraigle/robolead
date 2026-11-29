@@ -2,6 +2,8 @@ import type { Mob } from "../domain/Mob";
 import { RoomsGraph } from "../domain/RoomsGraph";
 import type { Trophy } from "../domain/Trophy";
 
+import "./room";
+
 export interface AppState {
     CHAR_NAME: string;
     CHAR_PROF: string;
@@ -22,9 +24,10 @@ export interface RoomState {
     mobsInRoom: Set<Mob>;
     name: string | null;
     cameFrom: string | null;
+    toString(): string;
 }
 
-const state: AppState = {
+const appState: AppState = {
     CHAR_NAME: "",
     CHAR_PROF: "",
 };
@@ -44,9 +47,18 @@ const roomState: RoomState = {
     mobsInRoom: new Set(),
     name: null,
     cameFrom: null,
+
+    toString(): string {
+        return JSON.stringify({
+            vnum: this.vnum,
+            mobs: [...this.mobsInRoom].map((m) => m.ALIAS),
+            name: this.name,
+            cameFrom: this.cameFrom,
+        });
+    },
 }
 
-export const getState = (): AppState => state;
+export const getAppState = (): AppState => appState;
 
 export const getRoomState = (): RoomState => roomState;
 

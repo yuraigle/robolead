@@ -1,5 +1,5 @@
 import { PRIOR_WAKEUP } from "../actionsQueue";
-import { getState } from "../state";
+import { getAppState } from "../state";
 
 const { sendLine, registerTrigger, registerPromptHook } = globalThis.bylinter;
 
@@ -30,7 +30,7 @@ registerPromptHook(() => {
     if (imSleeping) {
         const now = Date.now();
         if (now - lastCmdSent > 3000) {
-            sendLine(`гг ! лечи .${getState().CHAR_NAME};просн;вста`);
+            sendLine(`гг ! лечи .${getAppState().CHAR_NAME};просн;вста`);
             lastCmdSent = now;
         }
         return true; // пока не проснулся, не пускаем обработчик выше
