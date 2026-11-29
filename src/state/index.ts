@@ -71,6 +71,8 @@ export const getWorldState = (): WorldState => worldState;
 
 export const getRoomsGraph = (): RoomsGraph => roomsGraph;
 
+export const getPathFinder = (): PathFinder => pathFinder;
+
 export const isNoMagicRoom = (): boolean => {
     return worldState.noMagicRooms.has(roomState.vnum);
 };
