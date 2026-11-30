@@ -23,6 +23,12 @@ registerTrigger(/^(.*?) \[([0-9]{4,6})\]$/, (m: string[], lineCL) => {
 
     const name = (m[1] || "").trim();
     const vnum = Number(m[2]);
+    const zone = Math.floor(vnum / 100);
+
+    if (getRoomState().getZone() !== zone) {
+        const count = getWorldState().loadMobsForZone(zone);
+        showMe(`Загружено мобов: ${count}`);
+    }
 
     if (getRoomState().vnum !== vnum) {
         getRoomState().vnum = vnum;

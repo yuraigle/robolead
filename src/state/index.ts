@@ -1,23 +1,16 @@
 import type { Mob } from "../domain/Mob";
 import { RoomsGraph } from "../domain/RoomsGraph";
-import type { Trophy } from "../domain/Trophy";
 import { PathFinder } from "../scen/PathFinder";
 import type { Scenario } from "../scen/Scenario";
+import { getWorldState } from "./WorldState";
 
 import "./room";
+
+export { getWorldState } from "./WorldState";
 
 export interface AppState {
     CHAR_NAME: string;
     CHAR_PROF: string;
-}
-
-export interface WorldState {
-    noMagicRooms: Set<number>;
-    noAgroRooms: Set<number>;
-    roomsGraph: RoomsGraph;
-    possibleMobs: Set<Mob>;
-    nonStabMobs: Set<string>;
-    trophies: Map<string, Trophy>;
 }
 
 export interface RoomState {
@@ -26,21 +19,13 @@ export interface RoomState {
     mobsInRoom: Set<Mob>;
     name: string | null;
     cameFrom: string | null;
+    getZone(): number;
     toString(): string;
 }
 
 const appState: AppState = {
     CHAR_NAME: "",
     CHAR_PROF: "",
-};
-
-const worldState: WorldState = {
-    noMagicRooms: new Set(),
-    noAgroRooms: new Set(),
-    roomsGraph: new RoomsGraph(),
-    possibleMobs: new Set(),
-    nonStabMobs: new Set(),
-    trophies: new Map(),
 };
 
 const roomsGraph: RoomsGraph = new RoomsGraph();
@@ -60,6 +45,10 @@ const roomState: RoomState = {
     name: null,
     cameFrom: null,
 
+    getZone(): number {
+        return Math.floor(this.vnum / 100);
+    },
+
     toString(): string {
         return JSON.stringify({
             vnum: this.vnum,
@@ -74,12 +63,10 @@ export const getAppState = (): AppState => appState;
 
 export const getRoomState = (): RoomState => roomState;
 
-export const getWorldState = (): WorldState => worldState;
-
 export const getRoomsGraph = (): RoomsGraph => roomsGraph;
 
 export const getPathFinder = (): PathFinder => pathFinder;
 
 export const isNoMagicRoom = (): boolean => {
-    return worldState.noMagicRooms.has(roomState.vnum);
+    return getWorldState().noMagicRooms.has(roomState.vnum);
 };

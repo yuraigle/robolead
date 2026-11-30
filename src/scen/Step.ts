@@ -1,5 +1,5 @@
 import { sendLine, showMe } from "../api";
-import { setCurrentScenario } from "../state";
+import { getWorldState, setCurrentScenario } from "../state";
 import { setWaiting } from "../tasks/walker";
 
 export class Step {
@@ -22,13 +22,14 @@ export class Step {
             return;
         }
 
-        // const loadMatch = this.act.match(/^LOAD_MOBS( WHERE)? (.*)$/);
-        // if (loadMatch) {
-        //     const sqlWhere = loadMatch[2] || "1 = 0";
-        //     getWorldState().loadMobsQ(sqlWhere);
-        //     sendLine("");
-        //     return;
-        // }
+        const loadMatch = this.act.match(/^LOAD_MOBS( WHERE)? (.*)$/);
+        if (loadMatch) {
+            const sqlWhere = loadMatch[2] || "1 = 0";
+            const count = getWorldState().loadMobsForQuery(sqlWhere);
+            showMe(`Загружено мобов: ${count}`);
+            sendLine("");
+            return;
+        }
 
         const waitMatch = this.act.match(/^WAIT_TIMEOUT\s+(\d+)\s+(.*)$/);
         if (waitMatch) {
