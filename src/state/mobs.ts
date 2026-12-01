@@ -22,6 +22,7 @@ registerTrigger(/^$/, () => mobsScan = false);
 registerPromptHook((prompt: string) => {
     if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
     if (!seenExits) return false; // если видели Exits, обновляем список мобов
+    seenExits = false;
 
     getRoomState().mobsInRoom.clear();
     for (const line of mobsLines) {
@@ -32,6 +33,14 @@ registerPromptHook((prompt: string) => {
     showMe(`[debug] ${[...getRoomState().mobsInRoom].map((m) => m.ALIAS)}`);
     return false;
 }, PRIOR_INFO);
+
+// моб умер - удаляем его из mobsInRoom
+registerTrigger(/^(.+) мертва?, (?:его|ее) душа медленно подымается в небеса\.$/, (m) => {
+    const name = m[1]!;
+    const mob = [...getRoomState().mobsInRoom]
+        .find((mob) => equalsIgnoreCase(name, mob.NAME_IME));
+    if (mob) getRoomState().mobsInRoom.delete(mob);
+});
 
 const guessMobFromLine = (line1: string): Mob | null => {
     let line = line1;
@@ -65,4 +74,4 @@ const guessMobFromLine = (line1: string): Mob | null => {
     return null;
 }
 
-// todo: обнаружить, что моба больше нет
+// todo: обработать случай, когда моб исчез из комнаты без смерти (улетел, ушел и т.п.)
