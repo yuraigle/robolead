@@ -5,6 +5,7 @@ import { getRoomState } from "./RoomState";
 import { getWorldState } from "./WorldState";
 
 import "./room";
+import "./mobs";
 import "./world";
 
 export { getRoomState } from "./RoomState";
