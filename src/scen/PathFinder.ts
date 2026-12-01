@@ -17,11 +17,11 @@ export class PathFinder {
 
     while (queue.length > 0) {
       const current = queue.shift()!;
-      const room = this.roomsGraph.get(current);
-      if (!room) continue;
+      const exits = this.roomsGraph.get(current);
+      if (!exits) continue;
 
       for (const dir of Object.keys(DIR) as Dir[]) {
-        const next = room.exits[DIR[dir]];
+        const next = exits[DIR[dir]];
         if (next === 0 || visited.has(next)) continue;
 
         visited.add(next);
