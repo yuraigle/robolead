@@ -1,5 +1,5 @@
 import { PRIOR_SCEN_MOVE } from "../actionsQueue";
-import { registerPromptHook, showMe, stripANSI } from "../api";
+import { registerPromptHook, registerTrigger, sendLine, showMe, stripANSI } from "../api";
 import type { Scenario } from "../scen/Scenario";
 import type { Step } from "../scen/Step";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
@@ -12,6 +12,20 @@ export const setWaiting = (rx: RegExp, till: number): void => {
     rxWaitFor = rx;
     rxWaitTill = till;
 }
+
+registerTrigger(/^(.*)$/, (m) => {
+  if (rxWaitFor && rxWaitFor.test(m[1]!)) {
+    showMe("Дождались строку " + rxWaitFor);
+    rxWaitFor = rxWaitTill = null;
+  }
+});
+
+setInterval(() => {
+  if (rxWaitTill && Date.now() > rxWaitTill) {
+    rxWaitFor = rxWaitTill = null;
+    sendLine("");
+  }
+}, 1000);
 
 // На промте обрабатываем шаги сценария, если он есть
 registerPromptHook((prompt: string) => {
