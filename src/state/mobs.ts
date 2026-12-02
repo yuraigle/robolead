@@ -34,13 +34,20 @@ registerPromptHook((prompt: string) => {
     return false;
 }, PRIOR_INFO);
 
-// моб умер - удаляем его из mobsInRoom
-registerTrigger(/^(.+) мертва?, (?:его|ее) душа медленно подымается в небеса\.$/, (m) => {
-    const name = m[1]!;
-    const mob = [...getRoomState().mobsInRoom]
-        .find((mob) => equalsIgnoreCase(name, mob.NAME_IME));
-    if (mob) getRoomState().mobsInRoom.delete(mob);
-});
+const rxMobGone: RegExp[] = [
+    /^(.+) мертва?, (?:его|ее) душа медленно подымается в небеса\.$/,
+    /^(.+) вспыхнул[аои]? и рассыпал.?с. в прах\.$/,
+    /^(.+) сбежал[ао]? (?:на [а-я]+|вверх|вниз)\.$/,
+];
+
+for (const rx of rxMobGone) {
+    registerTrigger(rx, (m) => {
+        const name = m[1]!;
+        const mob = [...getRoomState().mobsInRoom]
+            .find((mob) => equalsIgnoreCase(name, mob.NAME_IME));
+        if (mob) getRoomState().mobsInRoom.delete(mob);
+    });
+}
 
 const guessMobFromLine = (line1: string): Mob | null => {
     let line = line1;
@@ -73,5 +80,3 @@ const guessMobFromLine = (line1: string): Mob | null => {
 
     return null;
 }
-
-// todo: обработать случай, когда моб исчез из комнаты без смерти (улетел, ушел и т.п.)
