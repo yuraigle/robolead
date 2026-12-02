@@ -1,5 +1,5 @@
 import { PRIOR_WAKEUP } from "../actionsQueue";
-import { getAppState } from "../state";
+import { getCharState } from "../state";
 import { sendLine, registerTrigger, registerPromptHook } from "../api";
 
 const rxSleeping: RegExp[] = [
@@ -31,7 +31,7 @@ registerPromptHook((prompt: string) => {
     if (imSleeping) {
         const now = Date.now();
         if (now - lastCmdSent > 3000) {
-            sendLine(`гг ! лечи .${getAppState().CHAR_NAME};просн;вста`);
+            sendLine(`гг ! лечи .${getCharState().name};просн;вста`);
             lastCmdSent = now;
         }
         return true; // пока не проснулся, не пускаем обработчик выше

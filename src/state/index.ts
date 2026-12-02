@@ -4,22 +4,14 @@ import type { Scenario } from "../scen/Scenario";
 import { getRoomState } from "./RoomState";
 import { getWorldState } from "./WorldState";
 
+import "./char";
 import "./room";
 import "./mobs";
 import "./world";
 
 export { getRoomState } from "./RoomState";
 export { getWorldState } from "./WorldState";
-
-export interface AppState {
-    CHAR_NAME: string;
-    CHAR_PROF: string;
-}
-
-const appState: AppState = {
-    CHAR_NAME: "",
-    CHAR_PROF: "",
-};
+export { getCharState } from "./CharState";
 
 const roomsGraph: RoomsGraph = new RoomsGraph();
 const pathFinder: PathFinder = new PathFinder(roomsGraph);
@@ -30,8 +22,6 @@ export const getCurrentScenario = (): Scenario | null => currentScenario;
 export const setCurrentScenario = (s: Scenario | null): void => {
     currentScenario = s;
 }
-
-export const getAppState = (): AppState => appState;
 
 export const getRoomsGraph = (): RoomsGraph => roomsGraph;
 

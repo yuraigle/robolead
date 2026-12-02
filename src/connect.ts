@@ -1,4 +1,4 @@
-import { getAppState } from "./state";
+import { getCharState } from "./state";
 import { connect, clr, registerAlias, sendLine, showMe, registerTrigger, registerPromptHook } from "./api";
 
 const host = typeof MUD_HOST !== "undefined" ? MUD_HOST : "94.26.228.91";
@@ -54,8 +54,3 @@ setInterval(() => {
     tryConnect();
   }
 }, 60_000);
-
-registerTrigger(/ {2}Вы ([А-ЯЁ][а-яё]+), ([а-я]+)\. Ваши показатели:$/, (m: string[]) => {
-  getAppState().CHAR_NAME = m[1]!;
-  getAppState().CHAR_PROF = m[2]!;
-});

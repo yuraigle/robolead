@@ -50,8 +50,8 @@ bun fmt              # форматирование кода
   меньшим числом выполняется раньше; вернув `true`, хук останавливает обработку ниже.
   При добавлении нового поведения выбирай подходящий приоритет отсюда.
 - `src/state/` — глобальное состояние приложения:
-  - `index.ts` — `AppState` (имя/проф персонажа), `RoomState` (текущая комната).
-    Доступ через геттеры `getAppState()`, `getWorldState()`, `getRoomState()`,
+  - `index.ts` — `CharState` (имя/проф персонажа, умения, аффекты), `RoomState` (текущая комната).
+    Доступ через геттеры `getCharState()`, `getWorldState()`, `getRoomState()`,
     `getRoomsGraph()`, `getPathFinder()`, `getCurrentScenario()` / `setCurrentScenario()`.
   - `WorldState.ts` — класс `WorldState` (граф комнат, мобы, трофеи), синглтон —
     экземпляр на уровне модуля, доступ через `getWorldState()`. Методы
