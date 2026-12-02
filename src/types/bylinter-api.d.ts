@@ -24,6 +24,7 @@ export interface GlobalApiContext {
   readFile: (path: string) => string;
   writeFile: (path: string, text: string) => void;
   appendFile: (path: string, text: string) => void;
+  listDir: (path: string, depth?: number) => string[]; // файлы/папки в директории; depth — глубина рекурсии (без параметра — только первый уровень); у каталогов "/" на конце
 
   // для работы с sqlite:
   dbOpen: (path: string) => void;

@@ -22,6 +22,7 @@ export const {
   clr,
   getColor,
   readFile,
+  listDir,
   writeFile,
   appendFile,
   dbOpen,

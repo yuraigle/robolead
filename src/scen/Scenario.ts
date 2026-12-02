@@ -6,25 +6,15 @@ export class Scenario {
   private steps: Array<Step> = new Array<Step>();
   private current: number = 0;
   private paused: boolean = false;
+
   public getSteps = (): Array<Step> => this.steps;
-  public isPaused = (): boolean => this.paused;
-  public incrementCurrent = (): void => {
-    this.current++;
-  };
-  public toString = (): string => this.steps.map((s) => s.toString()).join("|");
+  public incrementCurrent = (): void => { this.current++ };
   public getCurrentStep = (): Step | undefined => this.steps[this.current];
   public getPrevStep = (): Step | undefined => this.steps[this.current - 1];
-  public pause = (): void => {
-    this.paused = true;
-  };
-  public resume = (): void => {
-    this.paused = false;
-  };
 
-  public reset = (): void => {
-    this.current = 0;
-    this.paused = false;
-  };
+  public isPaused = (): boolean => this.paused;
+  public pause = (): void => { this.paused = true };
+  public resume = (): void => { this.paused = false };
 
   public static fromText = (text: string): Scenario => {
     const result: Array<Step> = [];
@@ -98,4 +88,6 @@ export class Scenario {
     const content = readFile("./scenarios/" + filename);
     return Scenario.fromText(content);
   };
+
+  public toString = (): string => this.steps.map((s) => s.toString()).join("|");
 }
