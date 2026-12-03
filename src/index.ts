@@ -6,6 +6,7 @@ try {
   showMe(`dbOpen: не удалось открыть bylins.db: ${err instanceof Error ? err.message : String(err)}`);
 }
 
+import "./layout";
 import "./state";
 import "./connect";
 import "./tasks";
