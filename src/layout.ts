@@ -1,4 +1,4 @@
-import { registerTrigger, wecho } from "./api";
+import { clr, registerTrigger, wecho } from "./api";
 
 export const tsfmt = (): string => {
   return new Date().toLocaleTimeString("ru-RU", {
@@ -23,5 +23,5 @@ const talks: RegExp[] = [
 ];
 
 for (const rx of talks) {
-  registerTrigger(rx, (_m, lineCL) => wecho(2, `[${tsfmt()}] ` + lineCL));
+  registerTrigger(rx, (_m, lineCL) => wecho(2, `[${tsfmt()}] ` + lineCL + clr('')));
 }
