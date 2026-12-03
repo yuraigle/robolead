@@ -24,13 +24,17 @@ registerPromptHook((prompt: string) => {
     if (!seenExits) return false; // если видели Exits, обновляем список мобов
     seenExits = false;
 
-    getRoomState().mobsInRoom.clear();
+    const { mobsInRoom } = getRoomState();
+    mobsInRoom.clear();
     for (const line of mobsLines) {
         const mob = guessMobFromLine(line);
-        if (mob) getRoomState().mobsInRoom.add(mob);
+        if (mob) mobsInRoom.add(mob);
     }
 
-    showMe(`[debug] ${[...getRoomState().mobsInRoom].map((m) => m.ALIAS)}`);
+    if (mobsInRoom.size > 0) {
+        showMe(`[debug] ${[...mobsInRoom].map((m) => m.ALIAS)}`);
+    }
+
     return false;
 }, PRIOR_INFO);
 
