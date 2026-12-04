@@ -39,3 +39,15 @@ export const q = <Row extends SqlRow = SqlRow>(
     return [];
   }
 };
+
+export const execBatch = (
+  sql: string,
+  batchParams: readonly (readonly SqlParam[])[]
+): number => {
+  try {
+    return globalThis.bylinter.execBatch(sql, batchParams);
+  } catch (err) {
+    showMe(`Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`);
+    return 0;
+  }
+};

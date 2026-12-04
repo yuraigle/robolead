@@ -1,4 +1,5 @@
-import { registerTrigger } from "../api";
+import { getRoomsGraph } from ".";
+import { registerAlias, registerTrigger } from "../api";
 import { getRoomState } from "./RoomState";
 import { getWorldState } from "./WorldState";
 
@@ -12,4 +13,8 @@ registerTrigger(/^Здесь слишком мирно, чтобы начина�
 
 registerTrigger(/^\*?Тут вы чувствуете себя в безопасности\.$/, () => {
     getWorldState().noAgroRooms.add(getRoomState().vnum);
+});
+
+registerAlias('_сохранить_комнаты', () => {
+    getRoomsGraph().save();
 });

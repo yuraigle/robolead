@@ -1,4 +1,4 @@
-import { q, showMe } from "../api";
+import { execBatch, q, showMe } from "../api";
 
 export type RoomExits = [number, number, number, number, number, number];
 
@@ -67,5 +67,19 @@ export class RoomsGraph {
     }
 
     showMe(this.size() + ' rooms in graph');
+  }
+
+  public save(): void {
+    const rows = this.all().map(([vnum, exits]) => [vnum, ...exits]);
+    const affected = execBatch(
+      `INSERT INTO graph (vnum, n, e, s, w, u, d)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       ON CONFLICT(vnum) DO UPDATE SET
+         n = excluded.n, e = excluded.e, s = excluded.s,
+         w = excluded.w, u = excluded.u, d = excluded.d`,
+      rows
+    );
+
+    showMe('saved ' + affected + ' rooms in graph');
   }
 }
