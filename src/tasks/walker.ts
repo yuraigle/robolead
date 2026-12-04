@@ -1,5 +1,5 @@
 import { PRIOR_SCEN_MOVE } from "../actionsQueue";
-import { registerPromptHook, registerTrigger, sendLine, showMe, stripANSI } from "../api";
+import { registerPromptHook, registerTrigger, sendLine, showMe } from "../api";
 import type { Scenario } from "../scen/Scenario";
 import type { Step } from "../scen/Step";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
@@ -35,10 +35,9 @@ registerPromptHook((prompt: string) => {
     if (!scen) return false; // нет сценария
     const step: Step | undefined = scen.getCurrentStep();
 
-    const promptUc = stripANSI(prompt);
-    if (promptUc.match(/\[/)) {
+    if (prompt.match(/]/)) {
         waitRoomSince = 0;
-        return false;
+        return false; // в бою
     }
 
     if (!step) {

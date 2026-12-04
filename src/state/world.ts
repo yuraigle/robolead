@@ -1,5 +1,5 @@
 import { getRoomsGraph } from ".";
-import { registerAlias, registerTrigger } from "../api";
+import { getColor, registerAlias, registerTrigger, sendLine } from "../api";
 import { getRoomState } from "./RoomState";
 import { getWorldState } from "./WorldState";
 
@@ -17,4 +17,41 @@ registerTrigger(/^\*?Тут вы чувствуете себя в безопас
 
 registerAlias('_сохранить_комнаты', () => {
     getRoomsGraph().save();
+});
+
+/*
+Видимые выходы:
+Юг     - [18220] Ярмарочная площадь
+*/
+let exitsScan: boolean = false;
+const dirs = ["Север", "Восток", "Юг", "Запад", "Вверх", "Вниз"];
+const dirLetters = ["n", "e", "s", "w", "u", "d"] as const;
+const rxExitsScan = new RegExp(`^(${dirs.join("|")}) +- \\[ *(\\d{4,6})\\] .*$`);
+
+registerTrigger(/^Видимые выходы:$/, () => (exitsScan = true));
+registerTrigger(/^$/, () => (exitsScan = false));
+registerTrigger(rxExitsScan, (m, lineCL) => {
+  if (!exitsScan) return;
+  if (getColor(lineCL, 1) !== "H") return;
+
+  const idx = dirs.indexOf(m[1]!);
+  const dir = dirLetters[idx]!;
+  const num: number = Number(m[2]);
+  const vnum = getRoomState().vnum;
+
+  if (vnum && dir && num) {
+    getRoomsGraph().setExit(vnum, dir, num);
+  }
+});
+
+let rangerMode: boolean = false;
+registerAlias("_разведка_вкл", () => (rangerMode = true));
+registerAlias("_разведка_выкл", () => (rangerMode = false));
+registerTrigger(/^\[ Exits/, () => {
+  if (!rangerMode) return;
+  const { vnum } = getRoomState();
+  const hasExits: boolean = !!getRoomsGraph().get(vnum);
+  if (!hasExits) {
+    sendLine("выходы");
+  }
 });
