@@ -1,5 +1,6 @@
 import { listDir, readFile, registerAlias, registerBindkey, sendLine, showMe } from "../api";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
+import { isTerrorActive, toggleTerror, toggleTerrorPause } from "../tasks/terror";
 import { Scenario } from "./Scenario";
 
 const scenariosMap: Map<number, string> = new Map();
@@ -56,7 +57,16 @@ try {
 
 loadRoads("./scenarios/roads_dnz.txt");
 
+registerBindkey("F9", () => toggleTerror());
+
 registerBindkey("F10", () => {
+    if (isTerrorActive()) {
+        const paused = toggleTerrorPause();
+        showMe(paused ? "Террор на паузе" : "Террор продолжен");
+        if (!paused) sendLine("см");
+        return;
+    }
+
     const scen = getCurrentScenario();
     if (scen === null) {
         showMe("Нет активного сценария");
