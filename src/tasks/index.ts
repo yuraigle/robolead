@@ -1,5 +1,6 @@
 import "./agro";
 import "./eating";
+import "./flee";
 import "./fresh";
 import "./hide";
 import "./standup";

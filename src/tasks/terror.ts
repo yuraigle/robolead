@@ -54,15 +54,22 @@ const survey = (from: number, isTarget: (vnum: number) => boolean): { vnum: numb
     return out;
 };
 
-const startTerror = (): void => {
+// Старт обхода зоны из текущей клетки; без endsVnum финиш — стартовая клетка,
+// excludes, если передан, заменяет excludeRooms
+export const startTerror = (endsVnum?: number, excludes?: number[]): void => {
     const here = getRoomState().vnum;
     if (!getRoomsGraph().get(here)) {
         showMe(`Клетки ${here} нет в графе, террор невозможен`);
         return;
     }
 
+    if (excludes) {
+        excludeRooms.clear();
+        for (const v of excludes) excludeRooms.add(v);
+    }
+
     terrorZone = getRoomState().getZone();
-    terrorEndsVnum = here;
+    terrorEndsVnum = endsVnum ?? here;
     visitedRooms.clear();
     terrorPaused = false;
     terrorActive = true;
@@ -79,7 +86,7 @@ const stopTerror = (msg: string): void => {
 
 let moveLockedAt: number = 0; // лок на повторное движение
 registerTrigger(/^Вы поплелись/, () => (moveLockedAt = 0)); // сбрасываем в новой клетке
-registerTrigger(/^Закрыто \(.+\)\.$/, () => sendLine("огля")); // по пути открываем двери
+registerTrigger(/^Закрыто.*\.$/, () => sendLine("огля")); // по пути открываем двери
 registerTrigger(/^Ладушки\.$/, () => (moveLockedAt = 0)); // после открытия сразу идем дальше
 
 const move = (dir: Dir): void => {

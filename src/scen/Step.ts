@@ -1,5 +1,6 @@
 import { sendLine, showMe } from "../api";
 import { getWorldState, setCurrentScenario } from "../state";
+import { startTerror } from "../tasks/terror";
 import { setWaiting } from "../tasks/walker";
 
 export class Step {
@@ -37,6 +38,14 @@ export class Step {
             const till = Date.now() + parseInt(waitMatch[1]!, 10) * 1000;
             setWaiting(rx, till);
             sendLine("");
+            return;
+        }
+
+        // обход зоны отсюда и до endsVnum; сценарий продолжится, когда террор закончится
+        const terrorMatch = this.act.match(/^TERROR_TILL (\d+)(?: EXCLUDE ([\d,]+))?$/);
+        if (terrorMatch) {
+            const excludes = terrorMatch[2]?.split(",").map(Number).filter((v) => v > 0);
+            startTerror(Number(terrorMatch[1]), excludes);
             return;
         }
 

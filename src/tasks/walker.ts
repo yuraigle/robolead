@@ -3,6 +3,7 @@ import { registerPromptHook, registerTrigger, sendLine, showMe } from "../api";
 import type { Scenario } from "../scen/Scenario";
 import type { Step } from "../scen/Step";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
+import { isTerrorActive } from "./terror";
 
 let rxWaitFor: RegExp | null = null;
 let rxWaitTill: number | null = null;
@@ -33,6 +34,7 @@ registerPromptHook((prompt: string) => {
 
     const scen: Scenario | null = getCurrentScenario();
     if (!scen) return false; // нет сценария
+    if (isTerrorActive()) return false; // пока идёт террор, сценарий ждёт
     const step: Step | undefined = scen.getCurrentStep();
 
     if (prompt.match(/]/)) {
