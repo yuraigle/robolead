@@ -77,10 +77,10 @@ const stopTerror = (msg: string): void => {
     showMe(msg);
 };
 
-// лок на повторное движение: запрещаем наспамить выход из одной клетки,
-// но сбрасываем по строке движения — пройти по комнатам быстро можно
-let moveLockedAt: number = 0;
-registerTrigger(/^Вы поплелись/, () => (moveLockedAt = 0));
+let moveLockedAt: number = 0; // лок на повторное движение
+registerTrigger(/^Вы поплелись/, () => (moveLockedAt = 0)); // сбрасываем в новой клетке
+registerTrigger(/^Закрыто \(.+\)\.$/, () => sendLine("огля")); // по пути открываем двери
+registerTrigger(/^Ладушки\.$/, () => (moveLockedAt = 0)); // после открытия сразу идем дальше
 
 const move = (dir: Dir): void => {
     showMe(`Террор: пройдено ${visitedRooms.size} из ${terrorTotal}, далее ${dir}`);

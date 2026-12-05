@@ -10,5 +10,6 @@ import "./layout";
 import "./state";
 import "./connect";
 import "./tasks";
+import "./helpers";
 import "./scen/walkpaths";
 
