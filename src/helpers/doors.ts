@@ -26,3 +26,5 @@ for (const rx of rxPicklock) {
     }
   });
 }
+
+registerTrigger(/^Замок очень скоро поддался /, () => sendLine("огля"));

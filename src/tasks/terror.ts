@@ -14,6 +14,8 @@ const excludeRooms: Set<number> = new Set(); // клетки, куда не за
 
 export const isTerrorActive = (): boolean => terrorActive;
 
+export const markRoomUnvisited = (vnum: number): void => { visitedRooms.delete(vnum) };
+
 // Переключает паузу террора, возвращает новое состояние (true = на паузе)
 export const toggleTerrorPause = (): boolean => {
     terrorPaused = !terrorPaused;
