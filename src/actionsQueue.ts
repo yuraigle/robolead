@@ -8,11 +8,8 @@ export const PRIOR_SCEN_LOOT = 13; // полутать трупы, если ес
 export const PRIOR_SCEN_LOCK = 14; // не пускаем выше, если есть мобы или группа не в кондиции
 export const PRIOR_LEADER_GATHER = 15;
 
-export const PRIOR_SCEN_ATTACK = 16; // если в клетке есть мобы, атакую (сам)
-export const PRIOR_GROUPBOT_ASSIST = 17; // если я файтер/тать и группе помогаю
-export const PRIOR_GROUPBOT_RETREAT = 18; // если в группе я отступаю из боя
-
-export const PRIOR_CHECKROOM = 19; // скан клетки после каждого убитого моба
+export const PRIOR_CHECKROOM = 16; // скан клетки после каждого убитого моба
+export const PRIOR_SCEN_ATTACK = 19; // если в клетке есть мобы, атакую
 
 // что сделать в промежутке между мобами в клетке
 export const PRIOR_RAGE = 20;

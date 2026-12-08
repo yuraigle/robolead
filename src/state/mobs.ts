@@ -38,7 +38,7 @@ registerPromptHook((prompt: string) => {
   return false;
 }, PRIOR_INFO);
 
-const rxMobGone: RegExp[] = [
+export const rxMobGone: RegExp[] = [
   /^(.+) мертв.?, (?:его|ее) душа медленно подымается в небеса\.$/,
   /^(.+) вспыхнул[аои]? и рассыпал.?с. в прах\.$/,
   /^(.+) сбежал.? (?:на [а-я]+|вверх|вниз)\.$/,

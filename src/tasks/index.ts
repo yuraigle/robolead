@@ -4,6 +4,7 @@ import "./flee";
 import "./fresh";
 import "./hide";
 import "./loot";
+import "./look";
 import "./standup";
 import "./terror";
 import "./tricks";
