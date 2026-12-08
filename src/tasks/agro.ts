@@ -11,23 +11,36 @@ registerPromptHook((prompt: string) => {
   const target = getRoomState().mobsInRoom.values().next().value?.ALIAS;
   if (!target) return false;
 
+  if (getCharState().skills.has("украсть")) {
+    theft(prompt, target); // качаем украсть
+  }
+
   // если есть мобы в комнате, а я не дерусь
   sendLine(attack(prompt, target));
   return true;
 }, PRIOR_SCEN_ATTACK);
 
 const attack = (prompt: string, target: string): string => {
-  if (prompt.match(/ ОЗ:[1-9]/)) {
-    return "";
-  }
+  if (prompt.match(/ ОЗ:[1-9]/)) return "";
 
   if (getCharState().skills.has("заколоть")) {
     if (!prompt.match(/ Зк:[1-9]/)) {
-      return `укра кун ${target};зако ${target}`;
+      return `зако ${target}`;
     } else {
       return "";
     }
   }
 
   return "убит " + target;
+};
+
+let lastTheft: number = 0;
+const theft = (prompt: string, target: string): void => {
+  if (prompt.match(/ ОЗ:[1-9]/)) return;
+
+  const now = Date.now();
+  if (now - lastTheft < 2000) return; // не спамим кражей
+
+  sendLine(`укра кун ${target}`);
+  lastTheft = now;
 };
