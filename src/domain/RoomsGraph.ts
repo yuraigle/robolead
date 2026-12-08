@@ -15,7 +15,7 @@ export type RoomRecordDto = {
   w: number | null;
   u: number | null;
   d: number | null;
-}
+};
 
 export class RoomsGraph {
   private readonly rooms: Map<number, RoomExits> = new Map();
@@ -66,7 +66,7 @@ export class RoomsGraph {
       ]);
     }
 
-    showMe(this.size() + ' rooms in graph');
+    showMe(this.size() + " rooms in graph");
   }
 
   public save(): void {
@@ -77,9 +77,9 @@ export class RoomsGraph {
        ON CONFLICT(vnum) DO UPDATE SET
          n = excluded.n, e = excluded.e, s = excluded.s,
          w = excluded.w, u = excluded.u, d = excluded.d`,
-      rows
+      rows,
     );
 
-    showMe('saved ' + affected + ' rooms in graph');
+    showMe("saved " + affected + " rooms in graph");
   }
 }

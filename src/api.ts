@@ -30,24 +30,28 @@ export const {
 
 export const q = <Row extends SqlRow = SqlRow>(
   sql: string,
-  params?: readonly SqlParam[]
+  params?: readonly SqlParam[],
 ): Row[] => {
   try {
     return globalThis.bylinter.q<Row>(sql, params);
   } catch (err) {
-    showMe(`Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`);
+    showMe(
+      `Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`,
+    );
     return [];
   }
 };
 
 export const execBatch = (
   sql: string,
-  batchParams: readonly (readonly SqlParam[])[]
+  batchParams: readonly (readonly SqlParam[])[],
 ): number => {
   try {
     return globalThis.bylinter.execBatch(sql, batchParams);
   } catch (err) {
-    showMe(`Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`);
+    showMe(
+      `Ошибка запроса "${sql}": ${err instanceof Error ? err.message : String(err)}`,
+    );
     return 0;
   }
 };

@@ -36,7 +36,10 @@ export class PathFinder {
     return null;
   }
 
-  private reconstructSteps(cameFrom: Map<number, { prev: number; dir: Dir }>, to: number): Step[] {
+  private reconstructSteps(
+    cameFrom: Map<number, { prev: number; dir: Dir }>,
+    to: number,
+  ): Step[] {
     const steps: Step[] = [];
     let current = to;
 

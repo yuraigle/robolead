@@ -28,9 +28,15 @@ export interface GlobalApiContext {
 
   // для работы с sqlite:
   dbOpen: (path: string) => void;
-  q: <Row extends SqlRow = SqlRow>(sql: string, params?: readonly SqlParam[]) => Row[];
+  q: <Row extends SqlRow = SqlRow>(
+    sql: string,
+    params?: readonly SqlParam[],
+  ) => Row[];
   exec: (sql: string, params?: readonly SqlParam[]) => number;
-  execBatch: (sql: string, batchParams: readonly (readonly SqlParam[])[]) => number;
+  execBatch: (
+    sql: string,
+    batchParams: readonly (readonly SqlParam[])[],
+  ) => number;
 }
 
 export type LineHandler = (matches: string[], lineCL: string) => void;
@@ -49,4 +55,4 @@ declare global {
   var bylinter: GlobalApiContext;
 }
 
-export { };
+export {};

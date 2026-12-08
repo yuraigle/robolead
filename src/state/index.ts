@@ -20,17 +20,17 @@ setTimeout(() => roomsGraph.load(), 1000);
 let currentScenario: Scenario | null = null;
 export const getCurrentScenario = (): Scenario | null => currentScenario;
 export const setCurrentScenario = (s: Scenario | null): void => {
-    currentScenario = s;
-}
+  currentScenario = s;
+};
 
 export const getRoomsGraph = (): RoomsGraph => roomsGraph;
 
 export const getPathFinder = (): PathFinder => pathFinder;
 
 export const isNoAgroRoom = (): boolean => {
-    return getWorldState().noAgroRooms.has(getRoomState().vnum);
+  return getWorldState().noAgroRooms.has(getRoomState().vnum);
 };
 
 export const isNoMagicRoom = (): boolean => {
-    return getWorldState().noMagicRooms.has(getRoomState().vnum);
+  return getWorldState().noMagicRooms.has(getRoomState().vnum);
 };

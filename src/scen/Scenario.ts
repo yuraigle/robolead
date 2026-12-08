@@ -8,13 +8,19 @@ export class Scenario {
   private paused: boolean = false;
 
   public getSteps = (): Array<Step> => this.steps;
-  public incrementCurrent = (): void => { this.current++ };
+  public incrementCurrent = (): void => {
+    this.current++;
+  };
   public getCurrentStep = (): Step | undefined => this.steps[this.current];
   public getPrevStep = (): Step | undefined => this.steps[this.current - 1];
 
   public isPaused = (): boolean => this.paused;
-  public pause = (): void => { this.paused = true };
-  public resume = (): void => { this.paused = false };
+  public pause = (): void => {
+    this.paused = true;
+  };
+  public resume = (): void => {
+    this.paused = false;
+  };
 
   public static fromText = (text: string): Scenario => {
     const result: Array<Step> = [];
@@ -65,7 +71,8 @@ export class Scenario {
           const from = Number(matchWalk[1]);
           const to = Number(matchWalk[2]);
           const steps = getPathFinder().findPath(from, to);
-          if (steps === null) throw new Error(`Путь не найден: ${from} -> ${to}`);
+          if (steps === null)
+            throw new Error(`Путь не найден: ${from} -> ${to}`);
           result.push(...steps);
           continue;
         }

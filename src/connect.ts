@@ -1,15 +1,28 @@
 import { getCharState } from "./state";
-import { connect, clr, registerAlias, sendLine, showMe, registerTrigger, registerPromptHook } from "./api";
+import {
+  connect,
+  clr,
+  registerAlias,
+  sendLine,
+  showMe,
+  registerTrigger,
+  registerPromptHook,
+} from "./api";
 
 const host = typeof MUD_HOST !== "undefined" ? MUD_HOST : "94.26.228.91";
 const [hostOnly, portInHost] = host.split(":");
 
 export const mudHost: string = hostOnly!;
 export const mudPort: number =
-  typeof MUD_PORT !== "undefined" ? Number(MUD_PORT) : Number(portInHost ?? 4000);
-export const httpProxy: string = typeof HTTP_PROXY !== "undefined" ? HTTP_PROXY : "";
-export const charName: string = typeof CHAR_NAME !== "undefined" ? CHAR_NAME : "";
-export const charPass: string = typeof CHAR_PASS !== "undefined" ? CHAR_PASS : "";
+  typeof MUD_PORT !== "undefined"
+    ? Number(MUD_PORT)
+    : Number(portInHost ?? 4000);
+export const httpProxy: string =
+  typeof HTTP_PROXY !== "undefined" ? HTTP_PROXY : "";
+export const charName: string =
+  typeof CHAR_NAME !== "undefined" ? CHAR_NAME : "";
+export const charPass: string =
+  typeof CHAR_PASS !== "undefined" ? CHAR_PASS : "";
 
 const tryConnect = () => {
   connect(mudHost, mudPort, httpProxy).catch(() => showMe(`Failed to connect`));
@@ -39,7 +52,9 @@ registerTrigger(/Пересоединяемся\./, () => onConnect());
 registerTrigger(/Ваша душа вновь вернулась в тело/, () => onConnect());
 registerTrigger(/ Добро пожаловать на землю Киевскую/, () => onConnect());
 registerTrigger(/^Вы пропали в пустоте этого мира\./, () => sendLine(""));
-registerTrigger(/^Вы мертвы! Нам очень жаль/, () => sendLine("1;афф;сч все;уме;гр;см"));
+registerTrigger(/^Вы мертвы! Нам очень жаль/, () =>
+  sendLine("1;афф;сч все;уме;гр;см"),
+);
 
 const randomIdleMs = (): number => (3 + Math.random()) * 60_000; // 3-4 минуты
 let lastOnline: number = 0;

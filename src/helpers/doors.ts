@@ -4,10 +4,10 @@ const dirs = "север|восток|юг|запад|вверх|вниз";
 
 // Открываем все двери
 registerTrigger(new RegExp("^(" + dirs + "): +закрыто \\((.+)\\)\\."), (m) => {
-    const where = m[1]!;
-    let what = m[2]!;
-    what = what.replace(/^.+\s+/, "");
-    sendLine(`отк ${what} ${where}`);
+  const where = m[1]!;
+  let what = m[2]!;
+  what = what.replace(/^.+\s+/, "");
+  sendLine(`отк ${what} ${where}`);
 });
 
 // И по возможности ломаем замки

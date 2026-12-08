@@ -23,5 +23,7 @@ const talks: RegExp[] = [
 ];
 
 for (const rx of talks) {
-  registerTrigger(rx, (_m, lineCL) => wecho(2, `[${tsfmt()}] ` + lineCL + clr('')));
+  registerTrigger(rx, (_m, lineCL) =>
+    wecho(2, `[${tsfmt()}] ` + lineCL + clr("")),
+  );
 }

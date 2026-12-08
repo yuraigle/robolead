@@ -3,17 +3,23 @@ import { getCharState } from "./CharState";
 
 registerAlias("_дебаг_персонажа", () => showMe(getCharState().toString()));
 
-registerTrigger(/ {2}Вы ([А-ЯЁ][а-яё]+), ([а-я]+)\. Ваши показатели:$/, (m: string[]) => {
+registerTrigger(
+  / {2}Вы ([А-ЯЁ][а-яё]+), ([а-я]+)\. Ваши показатели:$/,
+  (m: string[]) => {
     getCharState().name = m[1]!;
     getCharState().prof = m[2]!;
-});
+  },
+);
 
 let skillsHeaderSeen: boolean = false;
-registerTrigger(/^Вы владеете следующими умениями:/, () => (skillsHeaderSeen = true));
+registerTrigger(
+  /^Вы владеете следующими умениями:/,
+  () => (skillsHeaderSeen = true),
+);
 registerTrigger(/^$/, () => (skillsHeaderSeen = false));
 registerTrigger(/^.{6}[а-яё ]+\s+\(.*\)/, (m) => {
-    if (!skillsHeaderSeen) return;
-    getCharState().skills.add(m[0]!.substring(6, 31).trim());
+  if (!skillsHeaderSeen) return;
+  getCharState().skills.add(m[0]!.substring(6, 31).trim());
 });
 
 let affectsHeaderSeen: boolean = false;
