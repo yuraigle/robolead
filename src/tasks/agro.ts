@@ -23,7 +23,7 @@ const attack = (prompt: string, target: string): string => {
 
   if (getCharState().skills.has("заколоть")) {
     if (!prompt.match(/ Зк:[1-9]/)) {
-      return "зако " + target;
+      return `укра кун ${target};зако ${target}`;
     } else {
       return "";
     }

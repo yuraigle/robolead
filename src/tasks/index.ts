@@ -3,6 +3,7 @@ import "./eating";
 import "./flee";
 import "./fresh";
 import "./hide";
+import "./loot";
 import "./standup";
 import "./terror";
 import "./tricks";
