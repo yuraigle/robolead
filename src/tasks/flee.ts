@@ -1,16 +1,33 @@
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
 import { getCharState, getRoomState } from "../state";
 import { PRIOR_STABER_FLEE } from "../actionsQueue";
+import { rxMobGone } from "../state/mobs";
 import { markRoomUnvisited } from "./terror";
 
 let lastCmdSent: number = 0;
 let battleVnum: number = 0; // клетка, где шёл последний бой
+let cantFlee: boolean = false;
+
+const rxCantFlee: RegExp[] = [
+  /^ПАНИКА ОВЛАДЕЛА ВАМИ\. Вы не смогли сбежать!/,
+  /^Невидимые оковы мешают вам сбежать\./,
+];
+for (const rx of rxCantFlee) {
+  registerTrigger(rx, () => (cantFlee = true));
+}
+
+const rxTryFleeAgain: RegExp[] = [/^Вы поплелись /, ...rxMobGone];
+for (const rx of rxTryFleeAgain) {
+  registerTrigger(rx, () => (cantFlee = false));
+}
 
 registerPromptHook((prompt: string) => {
   if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
   if (!prompt.match(/]/)) return false; // только в бою
 
   battleVnum = getRoomState().vnum;
+
+  if (cantFlee) return false; // сбежать не можем — дерёмся дальше
 
   const now = Date.now();
   if (now - lastCmdSent < 1000) return false; // не спамим
@@ -26,5 +43,6 @@ registerPromptHook((prompt: string) => {
 
 // сбежали из боя — моб остался жив; возвращаем клетку боя в обход террора,
 registerTrigger(/^Вы быстро убежали с поля битвы\.$/, () => {
+  cantFlee = false;
   if (battleVnum > 0) markRoomUnvisited(battleVnum);
 });
