@@ -1,5 +1,6 @@
 import { DIR, type Dir, type RoomsGraph } from "../domain/RoomsGraph";
-import { Step } from "./Step";
+
+export type PathStep = { vnum: number; dir: Dir };
 
 export class PathFinder {
   private readonly roomsGraph: RoomsGraph;
@@ -8,7 +9,7 @@ export class PathFinder {
     this.roomsGraph = roomsGraph;
   }
 
-  public findPath(from: number, to: number): Step[] | null {
+  public findPath(from: number, to: number): PathStep[] | null {
     if (from === to) return [];
 
     const visited = new Set<number>([from]);
@@ -39,13 +40,13 @@ export class PathFinder {
   private reconstructSteps(
     cameFrom: Map<number, { prev: number; dir: Dir }>,
     to: number,
-  ): Step[] {
-    const steps: Step[] = [];
+  ): PathStep[] {
+    const steps: PathStep[] = [];
     let current = to;
 
     while (cameFrom.has(current)) {
       const { prev, dir } = cameFrom.get(current)!;
-      steps.push(new Step(prev, dir));
+      steps.push({ vnum: prev, dir });
       current = prev;
     }
 

@@ -1,8 +1,12 @@
 import { PRIOR_TERROR_MOVE } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine, showMe } from "../api";
 import { DIR, type Dir } from "../domain/RoomsGraph";
-import { getRoomsGraph, getRoomState, isNoAgroRoom } from "../state";
-import { getWorldState } from "../state/WorldState";
+import {
+  getRoomsGraph,
+  getRoomState,
+  getWorldState,
+  isNoAgroRoom,
+} from "../state";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let terrorActive: boolean = false;

@@ -70,10 +70,10 @@ export class Scenario {
         if (matchWalk) {
           const from = Number(matchWalk[1]);
           const to = Number(matchWalk[2]);
-          const steps = getPathFinder().findPath(from, to);
-          if (steps === null)
+          const path = getPathFinder().findPath(from, to);
+          if (path === null)
             throw new Error(`Путь не найден: ${from} -> ${to}`);
-          result.push(...steps);
+          result.push(...path.map(({ vnum, dir }) => new Step(vnum, dir)));
           continue;
         }
 
