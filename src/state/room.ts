@@ -24,6 +24,7 @@ registerTrigger(/^(.*?) \[([0-9]{4,6})\]$/, (m: string[], lineCL) => {
 
   if (getRoomState().getZone() !== zone) {
     const count = getWorldState().loadMobsForZone(zone);
+    getWorldState().visitedRooms.clear();
     showMe(`Загружено мобов: ${count}`);
   }
 

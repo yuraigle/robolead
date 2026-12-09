@@ -13,6 +13,11 @@ export class WorldState {
   readonly possibleMobs = new Set<Mob>();
   readonly nonStabMobs = new Set<string>();
   readonly trophies = new Map<string, Trophy>();
+  readonly visitedRooms = new Set<number>();
+
+  public markRoomUnvisited(vnum: number): void {
+    this.visitedRooms.delete(vnum);
+  }
 
   public loadMobsForZone(zone: number): number {
     if (zone === 823) zone = 820; // озеро разбито на 2, мобы одни и те же

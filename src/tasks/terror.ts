@@ -2,6 +2,7 @@ import { PRIOR_TERROR_MOVE } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine, showMe } from "../api";
 import { DIR, type Dir } from "../domain/RoomsGraph";
 import { getRoomsGraph, getRoomState, isNoAgroRoom } from "../state";
+import { getWorldState } from "../state/WorldState";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let terrorActive: boolean = false;
@@ -10,14 +11,10 @@ let terrorZone: number = 0;
 let terrorEndsVnum: number = 0;
 let terrorTotal: number = 0;
 
-const visitedRooms: Set<number> = new Set();
+const visitedRooms = getWorldState().visitedRooms;
 const excludeRooms: Set<number> = new Set(); // клетки, куда не заходить
 
 export const isTerrorActive = (): boolean => terrorActive;
-
-export const markRoomUnvisited = (vnum: number): void => {
-  visitedRooms.delete(vnum);
-};
 
 // Переключает паузу террора, возвращает новое состояние (true = на паузе)
 export const toggleTerrorPause = (): boolean => {
@@ -132,17 +129,13 @@ registerPromptHook((prompt: string) => {
 
   // всё обошли — идём к финишу
   if (here === terrorEndsVnum) {
-    stopTerror(
-      `Обход зоны ${terrorZone} завершён, пройдено ${visitedRooms.size} клеток`,
-    );
+    stopTerror(`Террор завершён, пройдено ${visitedRooms.size} клеток`);
     return false;
   }
 
   const toEnd = survey(here, (v) => v === terrorEndsVnum);
   if (toEnd.length === 0) {
-    stopTerror(
-      `Обход зоны ${terrorZone} завершён, до финиша ${terrorEndsVnum} пути нет`,
-    );
+    stopTerror(`Террор завершён, до финиша ${terrorEndsVnum} пути нет`);
     return false;
   }
 

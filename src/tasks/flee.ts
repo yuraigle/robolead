@@ -1,8 +1,7 @@
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
-import { getCharState, getRoomState } from "../state";
+import { getCharState, getRoomState, getWorldState } from "../state";
 import { PRIOR_STABER_FLEE } from "../actionsQueue";
 import { rxMobGone } from "../state/mobs";
-import { markRoomUnvisited } from "./terror";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let lastCmdSent: number = 0;
@@ -46,5 +45,5 @@ registerPromptHook((prompt: string) => {
 // сбежали из боя — моб остался жив; возвращаем клетку боя в обход террора,
 registerTrigger(/^Вы быстро убежали с поля битвы\.$/, () => {
   cantFlee = false;
-  if (battleVnum > 0) markRoomUnvisited(battleVnum);
+  if (battleVnum > 0) getWorldState().markRoomUnvisited(battleVnum);
 });
