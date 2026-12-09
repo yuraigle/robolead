@@ -3,7 +3,7 @@ import { getCharState, getRoomState } from "../state";
 import { PRIOR_STABER_FLEE } from "../actionsQueue";
 import { rxMobGone } from "../state/mobs";
 import { markRoomUnvisited } from "./terror";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let lastCmdSent: number = 0;
 let battleVnum: number = 0; // клетка, где шёл последний бой
@@ -12,6 +12,7 @@ let cantFlee: boolean = false;
 const rxCantFlee: RegExp[] = [
   /^ПАНИКА ОВЛАДЕЛА ВАМИ\. Вы не смогли сбежать!/,
   /^Невидимые оковы мешают вам сбежать\./,
+  / вашу попытку заколоть его!$/,
 ];
 for (const rx of rxCantFlee) {
   registerTrigger(rx, () => (cantFlee = true));
@@ -24,7 +25,7 @@ for (const rx of rxTryFleeAgain) {
 
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
-  if (!prompt.match(/]/)) return false; // только в бою
+  if (!isBattlePrompt(prompt)) return false;
 
   battleVnum = getRoomState().vnum;
 

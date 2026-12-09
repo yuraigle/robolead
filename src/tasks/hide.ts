@@ -1,7 +1,7 @@
 import { PRIOR_HIDE, PRIOR_INFO } from "../actionsQueue";
 import { getCharState } from "../state";
 import { sendLine, registerTrigger, registerPromptHook } from "../api";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 const rxStartHide: RegExp[] = [/^Хорошо, вы попытаетесь спрятаться\./];
 
@@ -23,7 +23,7 @@ for (const rx of rxStopHide) {
 
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
-  if (prompt.match(/]/)) return false; // в бою не прячемся
+  if (isBattlePrompt(prompt)) return false;
 
   if (imHidden) return false;
 
@@ -43,7 +43,7 @@ registerPromptHook((prompt: string) => {
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
 
-  if (prompt.match(/]/)) imHidden = false; // в бою прятание слетает
+  if (isBattlePrompt(prompt)) imHidden = false;
 
   return false;
 }, PRIOR_INFO);

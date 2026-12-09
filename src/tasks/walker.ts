@@ -4,7 +4,7 @@ import type { Scenario } from "../scen/Scenario";
 import type { Step } from "../scen/Step";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
 import { isTerrorActive } from "./terror";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let rxWaitFor: RegExp | null = null;
 let rxWaitTill: number | null = null;
@@ -38,9 +38,9 @@ registerPromptHook((prompt: string) => {
   if (isTerrorActive()) return false; // пока идёт террор, сценарий ждёт
   const step: Step | undefined = scen.getCurrentStep();
 
-  if (prompt.match(/]/)) {
+  if (isBattlePrompt(prompt)) {
     waitRoomSince = 0;
-    return false; // в бою
+    return false;
   }
 
   if (!step) {

@@ -1,7 +1,7 @@
 import { PRIOR_EATING } from "../actionsQueue";
 import { isNoMagicRoom } from "../state";
 import { sendLine, registerTrigger, registerPromptHook } from "../api";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let imHungry: boolean = false;
 let lastCmdSent: number = 0;
@@ -30,6 +30,7 @@ for (const rx of rxEaten) {
 
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
+  if (isBattlePrompt(prompt)) return false;
   if (isNoMagicRoom()) return false;
 
   if (imHungry) {

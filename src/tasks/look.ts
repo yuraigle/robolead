@@ -1,7 +1,7 @@
 import { PRIOR_CHECKROOM } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
 import { rxMobGone } from "../state/mobs";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 // ситуации, когда не уверен, кто в комнате есть
 const LOOK_NEEDED: RegExp[] = [
@@ -22,6 +22,7 @@ for (const rx of LOOK_NEEDED) {
 
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
+  if (isBattlePrompt(prompt)) return false;
   if (!lookPending) return false; // нечего смотреть
 
   // команда уже отправлена — ждём описание комнаты, остальным хукам стоп

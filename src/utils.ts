@@ -9,3 +9,8 @@ export const equalsIgnoreCase = (
 export const isGamePrompt = (prompt: string): boolean => {
   return !!prompt.match(/[0-9]o /);
 };
+
+// Промт в бою
+export const isBattlePrompt = (prompt: string): boolean => {
+  return !!prompt.match(/]/);
+};

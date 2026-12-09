@@ -1,11 +1,13 @@
 import { registerPromptHook, sendLine, stripANSI } from "../api";
 import { PRIOR_FRESH_ME } from "../actionsQueue";
-import { isGamePrompt } from "../utils";
+import { isBattlePrompt, isGamePrompt } from "../utils";
 
 let lastFresh: number = 0;
 
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
+  if (isBattlePrompt(prompt)) return false;
+
   const movesMatch = stripANSI(prompt).match(/\s+(\d+)M /);
   if (!movesMatch) return false;
 
