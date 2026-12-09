@@ -3,6 +3,7 @@ import { getCharState, getRoomState } from "../state";
 import { PRIOR_STABER_FLEE } from "../actionsQueue";
 import { rxMobGone } from "../state/mobs";
 import { markRoomUnvisited } from "./terror";
+import { isGamePrompt } from "../utils";
 
 let lastCmdSent: number = 0;
 let battleVnum: number = 0; // клетка, где шёл последний бой
@@ -22,7 +23,7 @@ for (const rx of rxTryFleeAgain) {
 }
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (!prompt.match(/]/)) return false; // только в бою
 
   battleVnum = getRoomState().vnum;

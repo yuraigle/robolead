@@ -4,3 +4,8 @@ export const equalsIgnoreCase = (
 ): boolean => {
   return s1 != null && s2 != null && s1.toLowerCase() == s2.toLowerCase();
 };
+
+// Игровой промт отличается от экранов логина, листинга базара итд
+export const isGamePrompt = (prompt: string): boolean => {
+  return !!prompt.match(/[0-9]o /);
+};

@@ -1,5 +1,6 @@
 import { PRIOR_STANDUP } from "../actionsQueue";
 import { sendLine, registerTrigger, registerPromptHook } from "../api";
+import { isGamePrompt } from "../utils";
 
 const rxSitting: RegExp[] = [
   /^Вам лучше встать на ноги!/,
@@ -30,7 +31,7 @@ for (const rx of rxStanding) {
 }
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
 
   if (imSitting) {
     const now = Date.now();

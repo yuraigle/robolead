@@ -1,7 +1,7 @@
 import { getRoomState, getWorldState } from ".";
 import { PRIOR_INFO } from "../actionsQueue";
 import type { Mob } from "../domain/Mob";
-import { equalsIgnoreCase } from "../utils";
+import { equalsIgnoreCase, isGamePrompt } from "../utils";
 
 import { registerTrigger, registerPromptHook, showMe } from "../api";
 
@@ -20,7 +20,7 @@ registerTrigger(/^(.+)$/, (m: string[]) => {
 registerTrigger(/^$/, () => (mobsScan = false));
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (!seenExits) return false; // если видели Exits, обновляем список мобов
   seenExits = false;
 

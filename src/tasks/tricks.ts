@@ -1,11 +1,12 @@
 import { registerPromptHook, sendLine } from "../api";
 import { getCharState } from "../state";
 import { PRIOR_FIGHT_SKILL } from "../actionsQueue";
+import { isGamePrompt } from "../utils";
 
 let lastCmdSent: number = 0;
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (!prompt.match(/]/)) return false; // трюки только в бою
 
   const hasLagOz = prompt.match(/ ОЗ:[1-9]/);

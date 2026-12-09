@@ -2,6 +2,7 @@ import { PRIOR_TERROR_MOVE } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine, showMe } from "../api";
 import { DIR, type Dir } from "../domain/RoomsGraph";
 import { getRoomsGraph, getRoomState, isNoAgroRoom } from "../state";
+import { isGamePrompt } from "../utils";
 
 let terrorActive: boolean = false;
 let terrorPaused: boolean = false;
@@ -108,7 +109,7 @@ const move = (dir: Dir): void => {
 
 // Задача: обойти все клетки в зоне (и всех убить)
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (prompt.match(/]/)) return false; // в бою
   if (!terrorActive) return false;
   if (terrorPaused) return false; // пауза по F10

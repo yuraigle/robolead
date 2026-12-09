@@ -1,5 +1,6 @@
 import { PRIOR_SCEN_LOOT } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
+import { isGamePrompt } from "../utils";
 
 // кто-то умер в комнате: 1 - остался труп, 2 - рассыпался в прах (добыча на полу)
 const rxSmbDied1: RegExp = / (?:его|ее) душа медленно подымается в небеса\.$/;
@@ -43,7 +44,7 @@ registerTrigger(/^Вы поплелись /, resetRoom);
 registerTrigger(/^Вы быстро убежали с поля битвы\.$/, resetRoom);
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (prompt.match(/]/)) return false; // только вне боя
 
   if (lootPending) {

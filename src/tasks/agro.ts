@@ -1,9 +1,10 @@
 import { PRIOR_SCEN_ATTACK } from "../actionsQueue";
 import { registerPromptHook, sendLine } from "../api";
 import { getCharState, getRoomState, isNoAgroRoom } from "../state";
+import { isGamePrompt } from "../utils";
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
   if (prompt.match(/]/)) return false; // в бою
   if (getRoomState().mobsInRoom.size == 0) return false;
   if (isNoAgroRoom()) return false;

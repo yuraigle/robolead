@@ -1,6 +1,7 @@
 import { PRIOR_WAKEUP } from "../actionsQueue";
 import { getCharState } from "../state";
 import { sendLine, registerTrigger, registerPromptHook } from "../api";
+import { isGamePrompt } from "../utils";
 
 const rxSleeping: RegExp[] = [/^Сделать это в ваших снах\?/];
 
@@ -21,7 +22,7 @@ for (const rx of rxAwake) {
 }
 
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
 
   if (imSleeping) {
     const now = Date.now();

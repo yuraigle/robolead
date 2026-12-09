@@ -4,6 +4,7 @@ import type { Scenario } from "../scen/Scenario";
 import type { Step } from "../scen/Step";
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
 import { isTerrorActive } from "./terror";
+import { isGamePrompt } from "../utils";
 
 let rxWaitFor: RegExp | null = null;
 let rxWaitTill: number | null = null;
@@ -30,7 +31,7 @@ setInterval(() => {
 
 // На промте обрабатываем шаги сценария, если он есть
 registerPromptHook((prompt: string) => {
-  if (!prompt.match(/[0-9]+o /)) return false; // неигровой промпт
+  if (!isGamePrompt(prompt)) return false;
 
   const scen: Scenario | null = getCurrentScenario();
   if (!scen) return false; // нет сценария
