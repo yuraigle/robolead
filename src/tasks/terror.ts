@@ -52,6 +52,8 @@ const survey = (
       if (next === 0 || seen.has(next)) continue;
       if (Math.floor(next / 100) !== terrorZone) continue;
       if (excludeRooms.has(next)) continue;
+      // клетки нет в графе — выход ведет в неизвестное (напр. ловушку), туда не ходим
+      if (!getRoomsGraph().get(next)) continue;
 
       seen.add(next);
       const nd = [...dirs, dir];
@@ -82,9 +84,7 @@ export const startTerror = (endsVnum?: number, excludes?: number[]): void => {
   terrorPaused = false;
   terrorActive = true;
   terrorTotal = survey(here, () => true).length + 1;
-  showMe(
-    `Террор: обход зоны ${terrorZone}, клеток ${terrorTotal}, финиш ${terrorEndsVnum}`,
-  );
+  showMe(`Террор: ${terrorTotal} клеток, финиш в ${terrorEndsVnum}`);
   sendLine("см");
 };
 
@@ -100,9 +100,7 @@ registerTrigger(/^Закрыто.*\.$/, () => sendLine("огля")); // по п�
 registerTrigger(/^Ладушки\.$/, () => (moveLockedAt = 0)); // после открытия сразу идем дальше
 
 const move = (dir: Dir): void => {
-  showMe(
-    `Террор: пройдено ${visitedRooms.size} из ${terrorTotal}, далее ${dir}`,
-  );
+  showMe(`Террор: пройдено ${visitedRooms.size}/${terrorTotal}, далее ${dir}`);
   sendLine(dir);
   moveLockedAt = Date.now();
 };
