@@ -116,10 +116,9 @@ registerPromptHook((prompt: string) => {
 
   const here = getRoomState().vnum;
 
-  // клетка пройдена, если мобов не осталось или она мирная;
-  // иначе мобов добивает agro.ts
+  // пока в клетке мобы — их добивает agro.ts;
+  // пройденной клетку отметит mobs.ts, когда они кончатся
   if (getRoomState().mobsInRoom.size > 0 && !isNoAgroRoom()) return false;
-  visitedRooms.add(here);
 
   // лок после move: не спамим движением, пока не прошли клетку
   if (moveLockedAt > 0 && Date.now() - moveLockedAt < 3000) return false;

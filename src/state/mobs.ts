@@ -1,7 +1,7 @@
-import { getRoomState, getWorldState } from ".";
+import { getRoomState, getWorldState, isNoAgroRoom } from ".";
 import { PRIOR_INFO } from "../actionsQueue";
 import type { Mob } from "../domain/Mob";
-import { equalsIgnoreCase, isGamePrompt } from "../utils";
+import { equalsIgnoreCase, isBattlePrompt, isGamePrompt } from "../utils";
 
 import { registerTrigger, registerPromptHook, showMe } from "../api";
 
@@ -33,6 +33,10 @@ registerPromptHook((prompt: string) => {
 
   if (mobsInRoom.size > 0) {
     showMe(`[debug] ${[...mobsInRoom].map((m) => m.ALIAS)}`);
+  }
+
+  if (getRoomState().mobsInRoom.size === 0 || isNoAgroRoom()) {
+    getWorldState().visitedRooms.add(getRoomState().vnum);
   }
 
   return false;
