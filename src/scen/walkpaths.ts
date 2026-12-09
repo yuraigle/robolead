@@ -56,7 +56,7 @@ const loadRoads = (filename: string): void => {
 };
 
 try {
-  for (const entry of listDir("scenarios", 4)) {
+  for (const entry of listDir("world", 4)) {
     if (entry.endsWith("/")) continue;
     const zone = /_(\d+)\.txt$/.exec(entry)?.[1];
     if (zone) scenariosMap.set(Number(zone), entry);
@@ -66,7 +66,7 @@ try {
   showMe(`listDir: ${err instanceof Error ? err.message : String(err)}`);
 }
 
-loadRoads("./scenarios/roads_dnz.txt");
+loadRoads("./world/roads_dnz.txt");
 
 registerBindkey("F9", () => toggleTerror());
 

@@ -92,7 +92,7 @@ export class Scenario {
   };
 
   public static fromFile = (filename: string): Scenario => {
-    const content = readFile("./scenarios/" + filename);
+    const content = readFile("./world/" + filename);
     return Scenario.fromText(content);
   };
 
