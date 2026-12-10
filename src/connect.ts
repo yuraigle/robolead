@@ -1,4 +1,3 @@
-import { getCharState } from "./state";
 import {
   connect,
   clr,
@@ -8,21 +7,7 @@ import {
   registerTrigger,
   registerPromptHook,
 } from "./api";
-
-const host = typeof MUD_HOST !== "undefined" ? MUD_HOST : "94.26.228.91";
-const [hostOnly, portInHost] = host.split(":");
-
-export const mudHost: string = hostOnly!;
-export const mudPort: number =
-  typeof MUD_PORT !== "undefined"
-    ? Number(MUD_PORT)
-    : Number(portInHost ?? 4000);
-export const httpProxy: string =
-  typeof HTTP_PROXY !== "undefined" ? HTTP_PROXY : "";
-export const charName: string =
-  typeof CHAR_NAME !== "undefined" ? CHAR_NAME : "";
-export const charPass: string =
-  typeof CHAR_PASS !== "undefined" ? CHAR_PASS : "";
+import { charName, charPass, httpProxy, mudHost, mudPort } from "./config";
 
 const tryConnect = () => {
   connect(mudHost, mudPort, httpProxy).catch(() => showMe(`Failed to connect`));

@@ -1,4 +1,5 @@
 import { sendLine, showMe } from "../api";
+import { cmdLightOff, cmdLightOn } from "../config";
 import { getWorldState, setCurrentScenario } from "../state";
 import { startTerror } from "../tasks/terror";
 import { setWaiting } from "../tasks/walker";
@@ -54,47 +55,11 @@ export class Step {
       return;
     }
 
-    // const tankMatch = act.match(/^TANK ([NESWUD])$/);
-    // if (tankMatch) {
-    //     const dir: string = tankMatch[1]!;
-    //     followTank(dir);
-    //     return;
-    // }
-
-    // const orderMatch = act.match(/^(TANK|BTR) (.+)$/);
-    // if (orderMatch) {
-    //     const prof: string = orderMatch[1]!;
-    //     const what: string = orderMatch[2]!;
-    //     let who = undefined;
-    //     if (prof === "TANK") who = getTank();
-    //     if (who && who !== "UNDEF") {
-    //         for (const cmd of what.split(/,/)) {
-    //             sendLine(`гг ${who} ${cmd}`);
-    //         }
-    //     }
-    //     return;
-    // }
-
-    // const gatherMatch = act.match(/^GATHER_PARTY (.+)$/);
-    // if (gatherMatch) {
-    //     sendLine("гг You must gather your party before venturing forth");
-    //     setGatherString(gatherMatch[1]!);
-    //     return;
-    // }
-
-    // const sendingMatch = act.match(/^SEND_PARTY (.+)$/);
-    // if (sendingMatch) {
-    //     sendLine("гг Let's split up, gang!"); // всем доброго пути, идем по одиночке
-    //     setSendingString(sendingMatch[1]!);
-    //     return;
-    // }
-
     for (const s of this.act.split(";")) {
-      const placeholderMatch = s.match(/^%(.+)%$/);
-      if (placeholderMatch) {
-        const action: string = placeholderMatch[1]!;
-        const line = process.env[action] || "";
-        sendLine(line);
+      if (s === "%light1%") {
+        sendLine(cmdLightOn);
+      } else if (s === "%light0%") {
+        sendLine(cmdLightOff);
       } else {
         sendLine(s);
       }

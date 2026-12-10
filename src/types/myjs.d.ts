@@ -8,3 +8,5 @@ declare const MUD_PORT: string | undefined;
 declare const HTTP_PROXY: string | undefined;
 declare const LEADER_NAMES: string | undefined;
 declare const UPDATE_URL: string | undefined;
+declare const LIGHT_ON: string | undefined;
+declare const LIGHT_OFF: string | undefined;

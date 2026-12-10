@@ -1,5 +1,6 @@
 import { PRIOR_SCEN_LOOT } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
+import { cmdLightOff, cmdLightOn } from "../config";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 // кто-то умер в комнате: 1 - остался труп, 2 - рассыпался в прах (добыча на полу)
@@ -13,8 +14,6 @@ const CMD_LOOT = [
   "вз все;вз все все.труп;бро все.труп", // 3) и то, и то
 ];
 
-const CMD_LIGHT_ON = "снят ОФФ;держ фонарь";
-const CMD_LIGHT_OFF = "снят фонарь;держ ОФФ";
 const CMD_LOOT_FINISH = "бро все.ингр";
 
 const LOOT_FINISHED: RegExp[] = [
@@ -59,9 +58,9 @@ registerPromptHook((prompt: string) => {
 
   const lootCmd = CMD_LOOT[diedMask - 1] ?? CMD_LOOT[2]!;
   const parts: string[] = [];
-  if (isDark && diedMask === 2) parts.push(CMD_LIGHT_ON);
+  if (isDark && diedMask === 2) parts.push(cmdLightOn);
   parts.push(lootCmd);
-  if (isDark && diedMask === 2) parts.push(CMD_LIGHT_OFF);
+  if (isDark && diedMask === 2) parts.push(cmdLightOff);
   parts.push(CMD_LOOT_FINISH);
 
   sendLine(parts.join(";"));
