@@ -1,12 +1,16 @@
-import { PRIOR_CHECKROOM } from "../actionsQueue";
+import { PRIOR_CHECKROOM, PRIOR_CHECKROOM_URGENT } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
 import { rxMobGone } from "../state/mobs";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 // ситуации, когда не уверен, кто в комнате есть
-const LOOK_NEEDED: RegExp[] = [
+const LOOK_NEEDED: RegExp[] = [...rxMobGone];
+
+// сервер не нашёл цель для атаки — смотрим до того, как agro.ts ударит снова
+const LOOK_URGENT: RegExp[] = [
   /^Кого вы так сильно ненавидите, что хотите заколоть\?$/,
-  ...rxMobGone,
+  /^Вы не видите цели\.$/,
+  /^Кого вы собираетесь подсечь\?$/,
 ];
 
 let lookPending: boolean = false; // ждём описание комнаты
@@ -16,15 +20,21 @@ let lookSentAt: number = 0;
 registerTrigger(/^Вы поплелись /, () => (lookSentAt = 0));
 registerTrigger(/^\[ Exits:/, () => (lookPending = false));
 
-// Чтобы поторопить "смотр" после смерти моба
+const scheduleLook = (): void => {
+  if (!lookPending) lookSentAt = 0;
+  lookPending = true;
+};
+
+// Чтобы поторопить "смотр" после смерти или ухода моба
 for (const rx of LOOK_NEEDED) {
-  registerTrigger(rx, () => {
-    if (!lookPending) lookSentAt = 0;
-    lookPending = true;
-  });
+  registerTrigger(rx, scheduleLook);
 }
 
-registerPromptHook((prompt: string) => {
+for (const rx of LOOK_URGENT) {
+  registerTrigger(rx, scheduleLook);
+}
+
+const lookHook = (prompt: string): boolean => {
   if (!isGamePrompt(prompt)) return false;
   if (isBattlePrompt(prompt)) return false;
   if (!lookPending) return false; // нечего смотреть
@@ -35,4 +45,7 @@ registerPromptHook((prompt: string) => {
   sendLine("смот");
   lookSentAt = Date.now();
   return true;
-}, PRIOR_CHECKROOM);
+};
+
+registerPromptHook(lookHook, PRIOR_CHECKROOM);
+registerPromptHook(lookHook, PRIOR_CHECKROOM_URGENT);

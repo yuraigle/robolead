@@ -9,7 +9,8 @@ export const PRIOR_SCEN_LOCK = 14; // не пускаем выше, если е�
 export const PRIOR_LEADER_GATHER = 15;
 
 export const PRIOR_CHECKROOM = 16; // скан клетки после каждого убитого моба
-export const PRIOR_SCEN_ATTACK = 19; // если в клетке есть мобы, атакую
+export const PRIOR_SCEN_ATTACK = 18; // если в клетке есть мобы, атакую
+export const PRIOR_CHECKROOM_URGENT = 19; // цель пропала — смотрим раньше атаки
 
 // что сделать в промежутке между мобами в клетке
 export const PRIOR_RAGE = 20;
