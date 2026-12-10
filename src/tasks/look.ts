@@ -16,8 +16,12 @@ let lookSentAt: number = 0;
 registerTrigger(/^Вы поплелись /, () => (lookSentAt = 0));
 registerTrigger(/^\[ Exits:/, () => (lookPending = false));
 
+// Чтобы поторопить "смотр" после смерти моба
 for (const rx of LOOK_NEEDED) {
-  registerTrigger(rx, () => (lookPending = true));
+  registerTrigger(rx, () => {
+    if (!lookPending) lookSentAt = 0;
+    lookPending = true;
+  });
 }
 
 registerPromptHook((prompt: string) => {
