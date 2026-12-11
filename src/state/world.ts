@@ -19,6 +19,14 @@ registerAlias("_сохранить_комнаты", () => {
   getRoomsGraph().save();
 });
 
+registerAlias("_неагр_вкл", () => {
+  getWorldState().loadMobsForQuery("1=0")
+});
+
+registerAlias("_неагр_выкл", () => {
+  getWorldState().loadMobsForZone(getRoomState().getZone());
+});
+
 /*
 Видимые выходы:
 Юг     - [18220] Ярмарочная площадь

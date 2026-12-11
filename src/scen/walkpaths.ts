@@ -16,8 +16,7 @@ import { Scenario } from "./Scenario";
 
 const scenariosMap: Map<number, string> = new Map();
 
-// Загружает пути из файла
-const loadRoads = (filename: string): void => {
+export const loadRoadsFromFile = (filename: string): void => {
   try {
     let name: string | null = null;
     let lines: Array<string> = [];
@@ -55,18 +54,18 @@ const loadRoads = (filename: string): void => {
   }
 };
 
-try {
-  for (const entry of listDir("world", 4)) {
-    if (entry.endsWith("/")) continue;
-    const zone = /_(\d+)\.txt$/.exec(entry)?.[1];
-    if (zone) scenariosMap.set(Number(zone), entry);
+export const loadZonesFromDir = (dir: string): void => {
+  try {
+    for (const entry of listDir(dir, 4)) {
+      if (entry.endsWith("/")) continue;
+      const zone = /_(\d+)\.txt$/.exec(entry)?.[1];
+      if (zone) scenariosMap.set(Number(zone), entry);
+    }
+    showMe(`Найдены сценарии для ${scenariosMap.size} зон в папке ${dir}`);
+  } catch (err) {
+    showMe(`listDir: ${err instanceof Error ? err.message : String(err)}`);
   }
-  showMe(`Найдены сценарии для ${scenariosMap.size} зон`);
-} catch (err) {
-  showMe(`listDir: ${err instanceof Error ? err.message : String(err)}`);
-}
-
-loadRoads("./world/roads_dnz.txt");
+};
 
 registerBindkey("F9", () => toggleTerror());
 
