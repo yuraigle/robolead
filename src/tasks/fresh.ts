@@ -1,6 +1,6 @@
-import { registerPromptHook, sendLine, stripANSI } from "../api";
+import { registerPromptHook, stripANSI } from "../api";
 import { PRIOR_FRESH_ME } from "../actionsQueue";
-import { isBattlePrompt, isGamePrompt } from "../utils";
+import { drink, isBattlePrompt, isGamePrompt } from "../utils";
 
 let lastFresh: number = 0;
 
@@ -15,7 +15,7 @@ registerPromptHook((prompt: string) => {
   if (moves < 20) {
     const now = Date.now();
     if (now - lastFresh > 10_000) {
-      sendLine("пить мех.красн");
+      drink("мех.красн");
       lastFresh = now;
     }
     return true;

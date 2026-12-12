@@ -1,3 +1,5 @@
+import { sendLine } from "./api";
+
 export const equalsIgnoreCase = (
   s1: string | null,
   s2: string | null,
@@ -13,4 +15,8 @@ export const isGamePrompt = (prompt: string): boolean => {
 // Промт в бою
 export const isBattlePrompt = (prompt: string): boolean => {
   return !!prompt.match(/]/);
+};
+
+export const drink = (potion: string): void => {
+  sendLine(`взя ${potion} перем.сума;пит ${potion};пол ${potion} перем.сума`);
 };

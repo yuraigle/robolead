@@ -1,7 +1,7 @@
 import { PRIOR_EATING } from "../actionsQueue";
 import { isNoMagicRoom } from "../state";
-import { sendLine, registerTrigger, registerPromptHook } from "../api";
-import { isBattlePrompt, isGamePrompt } from "../utils";
+import { registerTrigger, registerPromptHook } from "../api";
+import { drink, isBattlePrompt, isGamePrompt } from "../utils";
 
 let imHungry: boolean = false;
 let lastCmdSent: number = 0;
@@ -36,7 +36,7 @@ registerPromptHook((prompt: string) => {
   if (imHungry) {
     const now = Date.now();
     if (now - lastCmdSent > 4000) {
-      sendLine("пить боч.синим");
+      drink("боч.синим");
       lastCmdSent = now;
     }
 
