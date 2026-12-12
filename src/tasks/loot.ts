@@ -1,6 +1,7 @@
 import { PRIOR_SCEN_LOOT } from "../actionsQueue";
 import { registerPromptHook, registerTrigger, sendLine } from "../api";
 import { cmdLightOff, cmdLightOn } from "../config";
+import { getRoomState } from "../state";
 import { isBattlePrompt, isGamePrompt } from "../utils";
 
 // кто-то умер в комнате: 1 - остался труп, 2 - рассыпался в прах (добыча на полу)
@@ -21,13 +22,20 @@ const LOOT_FINISHED: RegExp[] = [
   /^У вас нет ничего похожего на 'ингр'\.$/,
 ];
 
-let diedMask: number = 0; // 1 - видели труп, 2 - видели прах, 3 - оба
+// vnum => 1 - видели труп, 2 - видели прах, 3 - оба; переживает бегство и возврат
+const diedRooms = new Map<number, number>();
 let isDark: boolean = false;
 let lootPending: boolean = false; // ждём подтверждения, что полутали
 let lootSentAt: number = 0;
 
-registerTrigger(rxSmbDied1, () => (diedMask |= 1));
-registerTrigger(rxSmbDied2, () => (diedMask |= 2));
+const markDied = (mask: number): void => {
+  const vnum = getRoomState().vnum;
+  if (vnum <= 0) return;
+  diedRooms.set(vnum, (diedRooms.get(vnum) ?? 0) | mask);
+};
+
+registerTrigger(rxSmbDied1, () => markDied(1));
+registerTrigger(rxSmbDied2, () => markDied(2));
 registerTrigger(rxIsDark, () => (isDark = true));
 
 for (const rx of LOOT_FINISHED) {
@@ -35,7 +43,6 @@ for (const rx of LOOT_FINISHED) {
 }
 
 const resetRoom = (): void => {
-  diedMask = 0;
   isDark = false;
   lootPending = false;
 };
@@ -51,6 +58,8 @@ registerPromptHook((prompt: string) => {
     else return true;
   }
 
+  const vnum = getRoomState().vnum;
+  let diedMask = diedRooms.get(vnum) ?? 0;
   if (diedMask === 0) return false; // лутать нечего
 
   // в темноте с одним трупом проще общая команда, фонарь не нужен
@@ -64,7 +73,7 @@ registerPromptHook((prompt: string) => {
   parts.push(CMD_LOOT_FINISH);
 
   sendLine(parts.join(";"));
-  diedMask = 0;
+  diedRooms.delete(vnum);
   lootPending = true;
   lootSentAt = Date.now();
   return true;

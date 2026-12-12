@@ -14,7 +14,7 @@ registerPromptHook((prompt: string) => {
   if (!target) return false;
 
   if (getCharState().skills.has("украсть")) {
-    theft(prompt, target); // качаем украсть
+    // theft(prompt, target); // раскомментить, если качаем украсть
   }
 
   // если есть мобы в комнате, а я не дерусь
